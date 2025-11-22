@@ -16,11 +16,9 @@ import 'presentation/home/main_navigation.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Initialize Firebase
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Setup Dependency Injection
   await setupDependencies();
@@ -35,11 +33,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<ThemeCubit>(
-          create: (context) => getIt<ThemeCubit>(),
-        ),
+        BlocProvider<ThemeCubit>(create: (context) => getIt<ThemeCubit>()),
         BlocProvider<AuthBloc>(
-          create: (context) => getIt<AuthBloc>()..add(const AuthCheckRequested()),
+          create: (context) =>
+              getIt<AuthBloc>()..add(const AuthCheckRequested()),
         ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
@@ -70,9 +67,7 @@ class AppInitializer extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
+            body: Center(child: CircularProgressIndicator()),
           );
         }
 
@@ -86,9 +81,7 @@ class AppInitializer extends StatelessWidget {
           builder: (context, state) {
             if (state is AuthLoading || state is AuthInitial) {
               return const Scaffold(
-                body: Center(
-                  child: CircularProgressIndicator(),
-                ),
+                body: Center(child: CircularProgressIndicator()),
               );
             } else if (state is AuthAuthenticated) {
               return const MainNavigation();
